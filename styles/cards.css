@@ -1,0 +1,134 @@
+/* ============================================================================
+   CATFLOW Interactive Card Surface
+   Kondisi normal: putih/terang. Saat hover atau focus: charcoal gelap (#131A16)
+   dengan transisi halus 280ms ease-in-out. Tanpa tilt, rotasi, scale, atau glow.
+============================================================================ */
+.cf-card {
+  background-color: #FFFFFF;
+  color: #111815;
+  border-color: #E2E7E3;
+  box-shadow: 0 1px 2px rgba(19, 26, 22, 0.03);
+  transition:
+    background-color 280ms ease-in-out,
+    border-color 280ms ease-in-out,
+    color 280ms ease-in-out,
+    box-shadow 320ms ease-in-out,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cf-card--canvas {
+  background-color: #F4F5F3;
+}
+
+.cf-card .cf-card-title,
+.cf-card .cf-card-desc,
+.cf-card .cf-card-meta,
+.cf-card .cf-card-accent,
+.cf-card .cf-card-btn,
+.cf-card .cf-card-icon,
+.cf-card .cf-card-track,
+.cf-card .cf-card-progress-value,
+.cf-card .cf-card-progress-bar,
+.cf-card .cf-card-avatar {
+  transition:
+    color 280ms ease-in-out,
+    background-color 280ms ease-in-out,
+    border-color 280ms ease-in-out;
+}
+
+/* Hover aktif hanya pada perangkat pointer presisi agar tidak lengket di touchscreen */
+@media (hover: hover) and (pointer: fine) {
+  .cf-card:hover {
+    background-color: #131A16;
+    border-color: #1C2620;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -10px rgba(19, 26, 22, 0.22);
+    transform: translateY(-2px);
+  }
+  .cf-card:hover .cf-card-title {
+    color: #FFFFFF;
+  }
+  .cf-card:hover .cf-card-desc {
+    color: #D1DBD4;
+  }
+  .cf-card:hover .cf-card-meta {
+    color: #9BA9A1;
+  }
+  .cf-card:hover .cf-card-accent,
+  .cf-card:hover .cf-card-icon {
+    color: #6EE7B7;
+  }
+  .cf-card:hover .cf-card-btn {
+    background-color: #1C2620;
+    border-color: #2E4337;
+    color: #FFFFFF;
+  }
+  .cf-card:hover .cf-card-btn:hover {
+    background-color: #047857;
+    border-color: #047857;
+  }
+  .cf-card:hover .cf-card-track {
+    background-color: #1C2620;
+  }
+  .cf-card:hover .cf-card-progress-value {
+    color: #FFFFFF;
+  }
+  .cf-card:hover .cf-card-progress-bar {
+    background-color: #10B981;
+  }
+  .cf-card:hover .cf-card-avatar {
+    background-color: #047857;
+    color: #FFFFFF;
+  }
+}
+
+/* Focus keyboard (Tab) menghasilkan kontras gelap yang konsisten */
+.cf-card:focus-visible,
+.cf-card:focus-within {
+  background-color: #131A16;
+  border-color: #1C2620;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -10px rgba(19, 26, 22, 0.22);
+  transform: translateY(-2px);
+}
+.cf-card:focus-visible .cf-card-title,
+.cf-card:focus-within .cf-card-title {
+  color: #FFFFFF;
+}
+.cf-card:focus-visible .cf-card-desc,
+.cf-card:focus-within .cf-card-desc {
+  color: #D1DBD4;
+}
+.cf-card:focus-visible .cf-card-meta,
+.cf-card:focus-within .cf-card-meta {
+  color: #9BA9A1;
+}
+.cf-card:focus-visible .cf-card-accent,
+.cf-card:focus-within .cf-card-accent,
+.cf-card:focus-visible .cf-card-icon,
+.cf-card:focus-within .cf-card-icon {
+  color: #6EE7B7;
+}
+.cf-card:focus-visible .cf-card-btn,
+.cf-card:focus-within .cf-card-btn {
+  background-color: #1C2620;
+  border-color: #2E4337;
+  color: #FFFFFF;
+}
+.cf-card:focus-visible .cf-card-track,
+.cf-card:focus-within .cf-card-track {
+  background-color: #1C2620;
+}
+.cf-card:focus-visible .cf-card-progress-value,
+.cf-card:focus-within .cf-card-progress-value {
+  color: #FFFFFF;
+}
+.cf-card:focus-visible .cf-card-progress-bar,
+.cf-card:focus-within .cf-card-progress-bar {
+  background-color: #10B981;
+}
+.cf-card:focus-visible .cf-card-avatar,
+.cf-card:focus-within .cf-card-avatar {
+  background-color: #047857;
+  color: #FFFFFF;
+}

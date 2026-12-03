@@ -1,0 +1,315 @@
+:root {
+  interpolate-size: allow-keywords;
+  color-scheme: light;
+  --cf-pine-950: #0D130F;
+  --cf-pine-900: #131A16;
+  --cf-pine-800: #1C2620;
+  --cf-forest-900: #14532D;
+  --cf-forest-600: #047857;
+  --cf-canvas: #F4F5F3;
+  --cf-ink-900: #111815;
+  --cf-ink-600: #525D57;
+  --cf-line: #E2E7E3;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pointer affordance untuk kontrol aktif (R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Fokus keyboard kontras tinggi (R-32) */
+:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+
+.dark-surface :focus-visible,
+.sidebar-dark :focus-visible {
+  outline-color: #6EE7B7;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.pipeline-drop-active {
+  background-color: #ECFDF5 !important;
+  outline: 2px dashed #047857;
+  outline-offset: -2px;
+}
+
+.sidebar-dark {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#workspace-shell {
+  transition: margin-left 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#collapse-icon {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#btn-collapse-sidebar[aria-expanded="false"] #collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* Hover transitions stay consistent across both the landing page and the demo. */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+a[href]:active,
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.99);
+  transition-duration: 100ms;
+}
+
+/* Fade and slight movement for panels toggled with the existing hidden/flex classes. */
+#mobile-nav-panel,
+#mobile-backdrop,
+#drawer-overlay,
+#modal-overlay,
+#mayar-modal-overlay,
+#demo-shell,
+#landing-root {
+  transition-property: opacity, transform, display;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+#mobile-nav-panel {
+  opacity: 0;
+  transform: translateY(-8px);
+  overflow: hidden;
+  transition-property: opacity, transform, display;
+}
+#mobile-nav-panel:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+}
+#mobile-backdrop {
+  opacity: 0;
+}
+#mobile-backdrop:not(.hidden),
+#drawer-overlay.flex,
+#modal-overlay.flex,
+#mayar-modal-overlay.flex,
+#demo-shell.flex {
+  opacity: 1;
+}
+#drawer-overlay,
+#modal-overlay,
+#mayar-modal-overlay,
+#demo-shell,
+#landing-root {
+  opacity: 0;
+}
+#landing-root:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+}
+#demo-shell {
+  transform: translateY(5px);
+}
+#demo-shell.flex {
+  transform: translateY(0);
+}
+#landing-root.hidden {
+  transform: translateY(-5px);
+}
+#drawer-panel {
+  opacity: 0.65;
+  transform: translateX(20px);
+  transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#drawer-overlay.flex #drawer-panel {
+  opacity: 1;
+  transform: translateX(0);
+}
+#modal-panel,
+#mayar-modal-overlay > div {
+  opacity: 0.65;
+  transform: translateY(8px) scale(0.985);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#modal-overlay.flex #modal-panel,
+#mayar-modal-overlay.flex > div {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow-y: clip;
+  transition: block-size 240ms ease, opacity 200ms ease, content-visibility 240ms allow-discrete;
+  transition-behavior: allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#view-root {
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#view-root.view-entering {
+  opacity: 0;
+  transform: translateY(7px);
+}
+.pipeline-card-enter {
+  animation: pipeline-card-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pipeline-card-in {
+  from { opacity: 0.5; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SVG funnel is rebuilt from the live demo state; the ribbons re-enter on each data render. */
+.funnel-ribbon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: funnel-ribbon-in 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.funnel-ribbon--mid { animation-delay: 55ms; }
+.funnel-ribbon--inner { animation-delay: 110ms; }
+.funnel-ribbon--core { animation-delay: 165ms; }
+.funnel-stage-label {
+  opacity: 0;
+  animation: funnel-label-in 320ms ease-out both;
+  animation-delay: calc(200ms + var(--stage-delay, 0ms));
+}
+@keyframes funnel-ribbon-in {
+  from { opacity: 0.35; transform: scaleX(0.86) scaleY(0.72); }
+  to { opacity: 1; transform: scaleX(1) scaleY(1); }
+}
+@keyframes funnel-label-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@starting-style {
+  #mobile-nav-panel:not(.hidden) { opacity: 0; transform: translateY(-8px); }
+  #mobile-backdrop:not(.hidden),
+  #drawer-overlay.flex,
+  #modal-overlay.flex,
+  #mayar-modal-overlay.flex,
+  #demo-shell.flex,
+  #landing-root:not(.hidden) { opacity: 0; }
+  #drawer-overlay.flex #drawer-panel { opacity: 0; transform: translateX(20px); }
+  #modal-overlay.flex #modal-panel,
+  #mayar-modal-overlay.flex > div { opacity: 0; transform: translateY(8px) scale(0.985); }
+  details[open]::details-content { block-size: 0; opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+  .sidebar-label,
+  .sidebar-label.lg\:hidden {
+    transition: opacity 180ms ease, transform 180ms ease, display 180ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+  .sidebar-label.lg\:hidden {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  @starting-style {
+    .sidebar-label:not(.lg\:hidden) { opacity: 0; transform: translateX(-4px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+  }
+  .cf-card {
+    transform: none !important;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease !important;
+  }
+  .cf-card * {
+    transition-duration: 180ms !important;
+  }
+  .sidebar-dark,
+  #workspace-shell,
+  #mobile-nav-panel,
+  #mobile-backdrop,
+  #drawer-overlay,
+  #modal-overlay,
+  #mayar-modal-overlay,
+  #demo-shell,
+  #landing-root,
+  #drawer-panel,
+  #modal-panel,
+  #mayar-modal-overlay > div {
+    transition-duration: 180ms !important;
+  }
+  #drawer-panel,
+  #modal-panel,
+  #mayar-modal-overlay > div {
+    transform: none !important;
+  }
+  .funnel-ribbon,
+  .pipeline-card-enter {
+    animation: funnel-label-in 180ms ease-out both !important;
+  }
+  .funnel-stage-label {
+    animation: funnel-label-in 160ms ease-out both !important;
+  }
+  a[href]:active,
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: none;
+  }
+}

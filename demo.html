@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATFLOW: Social Commerce Sales Manager (MVP Demo)</title>
+  <link rel="icon" type="image/png" href="assets/catflow-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              950: '#0D130F',
+              900: '#131A16',
+              800: '#1C2620',
+              700: '#27352D',
+            },
+            forest: {
+              900: '#14532D',
+              800: '#166534',
+              700: '#15803D',
+              600: '#047857',
+              500: '#059669',
+              100: '#DCFCE7',
+              50: '#ECFDF5',
+            },
+            canvas: '#F4F5F3',
+            ink: {
+              900: '#111815',
+              600: '#525D57',
+            },
+            line: '#E4E8E5',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/cards.css" />
+</head>
+<body class="bg-canvas lg:bg-pine-900 text-ink-900 min-h-screen overflow-x-hidden">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-forest-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold"
+  >
+    Langsung ke konten utama
+  </a>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Drawer Backdrop -->
+    <div
+      id="mobile-backdrop"
+      class="fixed inset-0 bg-pine-950/60 z-40 hidden lg:hidden"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Matte Dark Pine Sidebar -->
+    <aside
+      id="app-sidebar"
+      aria-label="Navigasi utama CATFLOW"
+      class="sidebar-dark fixed inset-y-0 left-0 z-50 w-60 bg-pine-900 text-[#F4F7F5] flex flex-col transform -translate-x-full lg:translate-x-0 lg:shrink-0"
+    >
+      <!-- Brand Wordmark -->
+      <div class="h-16 px-5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="assets/catflow-mark.png" alt="" aria-hidden="true" class="w-8 h-8 object-contain shrink-0" />
+          <span class="sidebar-label text-[17px] font-extrabold tracking-tight text-white truncate">CATFLOW</span>
+        </div>
+
+        <button
+          id="btn-close-mobile-menu"
+          type="button"
+          aria-label="Tutup menu navigasi"
+          class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#9BA9A1] hover:text-white hover:bg-pine-800"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <button
+          id="btn-collapse-sidebar"
+          type="button"
+          aria-label="Ciutkan atau perluas sidebar"
+          aria-expanded="true"
+          class="hidden lg:flex w-8 h-8 items-center justify-center rounded-md text-[#9BA9A1] hover:text-white hover:bg-pine-800"
+          title="Ciutkan sidebar"
+        >
+          <svg id="collapse-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation List -->
+      <nav class="flex-1 overflow-y-auto px-3 pt-2 pb-4 space-y-6" aria-label="Menu aplikasi">
+        <ul class="space-y-0.5" id="nav-primary-list"></ul>
+
+        <!-- Team Roster -->
+        <div class="sidebar-label pt-4 border-t border-pine-800/90">
+          <div class="px-2.5 mb-2.5 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-[#9BA9A1]">Anggota Tim</span>
+            <button
+              id="btn-sidebar-add-member"
+              type="button"
+              data-action="open-member-modal"
+              aria-label="Tambah anggota sales"
+              class="w-6 h-6 rounded flex items-center justify-center text-[#9BA9A1] hover:text-white hover:bg-pine-800"
+              title="Tambah anggota sales (Owner)"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+          <ul id="sidebar-team-list" class="space-y-1"></ul>
+        </div>
+
+        <!-- Secondary -->
+        <div class="pt-3 border-t border-pine-800/90">
+          <ul class="space-y-0.5" id="nav-secondary-list"></ul>
+        </div>
+      </nav>
+
+      <!-- Deliberate Demo Role Switcher Footer -->
+      <div class="px-3 py-3.5 border-t border-pine-800/90 shrink-0">
+        <div class="flex items-center gap-2.5 px-1.5">
+          <div
+            id="sidebar-role-avatar"
+            class="w-8 h-8 rounded-full bg-forest-600 text-white text-xs font-semibold flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            RP
+          </div>
+          <div class="sidebar-label min-w-0 flex-1">
+            <label for="sidebar-role-select" class="block text-[10px] font-medium text-[#9BA9A1] mb-0.5">
+              Simulasi Role Demo
+            </label>
+            <select
+              id="sidebar-role-select"
+              class="w-full bg-pine-800 text-[#F4F7F5] text-xs font-medium rounded-md border border-pine-700 px-2 py-1.5 focus:border-forest-500"
+            >
+              <option value="owner">Owner: Raka Pratama</option>
+              <option value="supervisor">Supervisor: Nadia Kusuma</option>
+              <option value="sales">Sales: Dina Maharani</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Rounded Light Workspace Canvas (framed cleanly against dark pine shell on desktop) -->
+    <div id="workspace-shell" class="flex-1 flex flex-col min-w-0 bg-canvas lg:ml-60 lg:my-2.5 lg:mr-2.5 lg:rounded-[20px] lg:overflow-hidden">
+      <!-- Integrated Airy Toolbar (mirrors reference top bar without heavy borders or banners) -->
+      <header class="px-4 sm:px-7 pt-4 pb-3 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <button
+            id="btn-open-mobile-menu"
+            type="button"
+            aria-label="Buka menu navigasi"
+            class="lg:hidden min-h-[44px] px-3 inline-flex items-center gap-2 rounded-full bg-white border border-line text-ink-900 text-sm font-medium hover:bg-[#ECEFED] shrink-0"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <!-- Airy White Pill Search -->
+          <div class="relative flex-1 max-w-xl">
+            <label for="global-search-input" class="sr-only">Cari pelanggan, kontak, atau pesanan</label>
+            <svg
+              class="w-4 h-4 text-ink-600 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              id="global-search-input"
+              type="search"
+              placeholder="Cari pelanggan, kontak, atau pesanan..."
+              class="w-full h-11 pl-11 pr-4 rounded-full bg-white border border-line text-sm text-ink-900 placeholder:text-ink-600 focus:border-forest-600"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Quiet Role Demo Indicator Button -->
+          <button
+            id="btn-quick-role-cycle"
+            type="button"
+            class="hidden md:inline-flex items-center gap-2 h-11 px-3.5 rounded-full bg-white border border-line text-xs font-medium text-ink-900 hover:border-forest-600 transition-colors"
+            title="Klik untuk berganti role demo (Owner, Supervisor, Sales)"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-forest-600 shrink-0" aria-hidden="true"></span>
+            <span id="topbar-role-label">Owner</span>
+            <span class="text-ink-600">· Demo Lokal</span>
+          </button>
+
+          <!-- Single Crisp Primary CTA -->
+          <button
+            id="btn-header-add-lead"
+            type="button"
+            class="h-11 px-4 sm:px-5 rounded-full bg-forest-900 hover:bg-forest-800 active:bg-pine-900 text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 transition-colors"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span class="hidden sm:inline">Tambah Lead</span>
+            <span class="sm:hidden">Lead</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main id="main-content" class="flex-1 px-4 sm:px-7 pb-8 pt-2 max-w-[1440px] w-full mx-auto">
+        <!-- Loading State (R-27) -->
+        <div id="app-loading-view" class="hidden py-16 text-center" role="status" aria-live="polite">
+          <div class="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white border border-line text-sm font-medium text-ink-900">
+            <span class="w-4 h-4 border-2 border-forest-600 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+            <span>Memuat data workspace CATFLOW...</span>
+          </div>
+        </div>
+
+        <!-- Error State (R-27) -->
+        <div id="app-error-view" class="hidden py-12" role="alert">
+          <div class="max-w-lg mx-auto bg-white border border-[#FCA5A5] rounded-2xl p-6">
+            <h2 class="text-base font-bold text-[#991B1B]">Terjadi kendala saat memuat data lokal</h2>
+            <p id="app-error-message" class="mt-2 text-sm text-ink-600">
+              Data demo di browser tidak terbaca dengan benar. Pulihkan data demo awal untuk melanjutkan.
+            </p>
+            <button
+              id="btn-error-recover"
+              type="button"
+              class="mt-4 h-11 px-5 rounded-full bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800"
+            >
+              Pulihkan Data Demo
+            </button>
+          </div>
+        </div>
+
+        <div id="view-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Lead Detail & Follow-up Drawer -->
+  <div
+    id="drawer-overlay"
+    class="fixed inset-0 z-50 bg-pine-950/50 hidden justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+  >
+    <div id="drawer-panel" class="bg-white w-full max-w-md h-full flex flex-col border-l border-line overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <p class="text-[11px] font-medium text-ink-600">Detail Prospek</p>
+          <h2 id="drawer-title" class="text-base font-bold text-ink-900 truncate">Detail Lead</h2>
+        </div>
+        <button
+          id="btn-drawer-close"
+          type="button"
+          aria-label="Tutup panel detail"
+          class="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg text-ink-600 hover:bg-canvas hover:text-ink-900"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- Accessible Modal Container -->
+  <div
+    id="modal-overlay"
+    class="fixed inset-0 z-50 bg-pine-950/55 hidden items-center justify-center p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div id="modal-panel" class="bg-white border border-line rounded-2xl w-full max-w-lg my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between gap-3">
+        <h2 id="modal-title" class="text-base font-bold text-ink-900">Judul Modal</h2>
+        <button
+          id="btn-modal-close"
+          type="button"
+          aria-label="Tutup dialog"
+          class="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg text-ink-600 hover:bg-canvas hover:text-ink-900"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div
+    id="toast-region"
+    aria-live="polite"
+    aria-atomic="true"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"
+  ></div>
+
+    <script src="src/crm/demoData.js"></script>
+  <script src="src/crm/layoutNav.js"></script>
+  <script src="src/crm/viewsOverview.js"></script>
+  <script src="src/crm/viewsOperations.js"></script>
+  <script src="src/crm/crmApp.js"></script>
+</body>
+</html>
